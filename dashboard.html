@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>YT Party</title>
+  <style>
+    body { font-family: sans-serif; text-align: center; background: #111; color: #eee; }
+    #status { font-size: 2em; margin: 20px; padding: 10px; border-radius: 10px; }
+    #status.party { background: #c0392b; }
+    #message { font-size: 1.5em; margin: 10px; }
+    #details { color: #aaa; margin: 10px; line-height: 1.6; }
+    img { max-width: 90%; border-radius: 10px; }
+  </style>
+</head>
+<body>
+  <h1>🎄 YT Party</h1>
+  <div id="status">...</div>
+  <div id="message"></div>
+  <div id="details"></div>
+  <img id="photo" alt="">
+
+  <script>
+    async function refresh() {
+      const r = await fetch("/api/status");   // ask the Pi
+      const s = await r.json();               // turn the JSON text into an object
+
+      // TODO 1: status, with a red background during a party
+      const statusEl = document.getElementById("status");
+      statusEl.textContent = s.status;
+      statusEl.className = s.status === "party" ? "party" : "";
+
+      // TODO 2: the celebration message
+      document.getElementById("message").textContent = s.message;
+
+      // TODO 3: song, score, playing IPs and last update time
+      const playing = s.playing.length ? s.playing.join(", ") : "nobody";
+      document.getElementById("details").textContent =
+        `heard: ${s.song ?? "-"} | score: ${s.score} | playing: ${playing} | updated: ${s.updated}`;
+
+      // TODO 4: show the latest photo
+      if (s.photo) {
+        document.getElementById("photo").src = "/photo/" + s.photo;
+      }
+    }
+
+    refresh();                      // once straight away...
+    setInterval(refresh, 2000);     // ...then every 2 seconds
+  </script>
+</body>
+</html>

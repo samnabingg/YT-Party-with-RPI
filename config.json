@@ -1,0 +1,17 @@
+{
+  "ap_iface": "wlan0",
+  "listen_mode": "youtube",
+  "youtube_window_s": 300,
+  "mic_name": "C270",
+  "chunk_s": 7,
+  "match_threshold": 12,
+  "cooldown_s": 60,
+  "led_pin": 17,
+  "trig_pin": 23,
+  "echo_pin": 24,
+  "near_cm": 80,
+  "messages": {
+    "default": "🎵 {song} is playing! Party mode ON 🎉"
+  },
+  "near_message": "👀 I see you standing right there. Dance!"
+}

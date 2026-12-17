@@ -1,0 +1,8 @@
+__pycache__/
+*.swp
+.*.swp
+*.wav
+*.jpg
+!docs/*.jpg
+songs.pkl
+STUDY.md

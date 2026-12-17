@@ -1,0 +1,17 @@
+# Optional: start the project automatically at boot.
+#   sudo cp yt-party.service /etc/systemd/system/
+#   sudo systemctl enable --now yt-party
+# (edit the path below if you put the folder somewhere else)
+[Unit]
+Description=YouTube Party Detector (eBPF + Raspberry Pi)
+After=network-online.target NetworkManager.service
+Wants=network-online.target
+
+[Service]
+WorkingDirectory=/home/samnabingg/yt-party
+ExecStart=/usr/bin/python3 /home/samnabingg/yt-party/party.py
+Restart=on-failure
+User=root
+
+[Install]
+WantedBy=multi-user.target
