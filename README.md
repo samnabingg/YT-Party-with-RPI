@@ -11,7 +11,7 @@ Demo video: https://drive.google.com/file/d/1BOIjghrlRaEak7TldqL-wbSlOdBzLUmG/vi
 
 ---
 
-## How it fits together
+## Design
 
 ```
  Internet -- router --(ethernet)-- Raspberry Pi --(Wi-Fi hotspot "YTParty")-- phone
